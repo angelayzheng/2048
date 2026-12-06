@@ -1,3 +1,5 @@
+import javax.swing.SwingUtilities;
+
 public class Main {
 
   // different windows
@@ -8,15 +10,17 @@ public class Main {
   static int boardSize;
 
   public static void main(String[] args) {
-    // set to default colour palette
-    Colour.changeColours(1);
+    SwingUtilities.invokeLater(() -> {
+      // set to default colour palette
+      Colour.changeColours(1);
 
-    // set board size to default: 4
-    boardSize = 4;
-    
-    // open the main menu
-    menu = new Menu();
-    menu.setVisible(true);
+      // set board size to default: 4
+      boardSize = 4;
+
+      // open the main menu
+      menu = new Menu();
+      menu.setVisible(true);
+    });
   }
 
   // opens the settings page

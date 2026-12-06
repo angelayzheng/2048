@@ -141,6 +141,10 @@ public class Game extends JFrame implements ActionListener, KeyListener {
       }
     }
 
+    // Keep the full board and score bar inside the decorated browser window.
+    getContentPane().setPreferredSize(new Dimension(frameWidth, frameHeight));
+    pack();
+
   }
 
   // when a button is clicked

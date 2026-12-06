@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel)"
+"$ROOT/scripts/build-jar.sh"
+git add -- "$ROOT/dist/2048.jar"
+
+echo "Pre-commit: rebuilt and staged dist/2048.jar"
+
