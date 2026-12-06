@@ -37,8 +37,9 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/dist
+          mkdir -p _site/assets _site/dist
           cp index.html _site/index.html
+          cp assets/styles.css _site/assets/styles.css
           cp dist/2048.jar _site/dist/2048.jar
 
       - name: Configure GitHub Pages
