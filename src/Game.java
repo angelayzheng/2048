@@ -42,8 +42,10 @@ public class Game extends JFrame implements ActionListener, KeyListener {
     moved = false;
 
     // JFrame's attributes
+    // CheerpJ supplies the browser display around the application. Avoid a
+    // second, emulated window border whose insets can clip the content pane.
+    setUndecorated(true);
     setLayout(null);
-    setBounds(0, 0, frameWidth, frameHeight);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     // KeyListener
@@ -141,7 +143,7 @@ public class Game extends JFrame implements ActionListener, KeyListener {
       }
     }
 
-    // Keep the full board and score bar inside the decorated browser window.
+    // Size the window from the content so the entire board and score bar fit.
     getContentPane().setPreferredSize(new Dimension(frameWidth, frameHeight));
     pack();
 
